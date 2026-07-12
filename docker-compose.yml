@@ -1,0 +1,26 @@
+# Containerized, environment-config driven. No secrets committed.
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      - VITE_APP_NAME=${VITE_APP_NAME:-ShepherdOS}
+      - VITE_ORG_NAME=${VITE_ORG_NAME:-Grace Community Church}
+    restart: unless-stopped
+
+  # Provisioned for the future real backend + Postgres. Not required for the
+  # v1 seeded demo, which runs entirely in the browser.
+  # db:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: shepherd
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shepherd}
+  #     POSTGRES_DB: shepherdos
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+# volumes:
+#   pgdata:
